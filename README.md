@@ -1,39 +1,26 @@
-# Welcome to the new LSDTopoTools book
+# This is the source code for the Eroding Landscapes book
 
-![lsdtt](resources/LSD-logo.png)
+## A Short Synopsis
 
-# A Short Synopsis
+This is a book to be used in support of a class called Eroding Landscapes, taught by Simon Mudd and Mikael Attal. The focus of the book is, broadly, geomorphology in eroding landscapes, usually driven by tectonics. 
 
-Welcome to the new LSDTopoTools book. LSDTopoTools is a collection of command line tools and visualisation routines for analysing topographic data and other raster-based datasets. This new book iw written using the `jupyter-book` format in order to integrate documentation with working python notebooks. 
-
-# Why use lsdtt?
-
-If you want to analyse topography, several alternatives are available. These have been written by various research groups with different aims, so have different strengths. If you are already using one of these other packages the main reason to switch to *LSDTopoTools* is because we have a few routines that other packages don't have. These include:
-* Hilltop flow routing routines and routines associated with connecting channel steepness to hilltop curvature.
-* Valley width routines
-* The channel segment finding algorithms from Mudd et al 2014, alongside the associated knickpoint finding algorithsm (note: *TopoToolbox* can also get steepness and knickpoints using different algorithms).
-* Some tools for extracting spectral characteristics from landscapes.
-* Some tools for analysis of Cosmogenic Radionuclide information (there are several options for this as well, but not wrapped with full topographic analysis)
-* amongst other stuff
+This new book iw written using the `jupyter-book` format in order to integrate the topics in the course with working python notebooks. 
 
 
 # What's new?
 
-## Version 1.0
+## Version 0.1
 
-This aggregates material from the old documentation html (archived here) and our example python notebooks (archived here) alongside new documentation. 
-We have updated installation instructions: previously iterations have used the Docker ecosystem but this is managed by a private company and has various features frowned upon by the lead author's IT department so we have switched to Apptainer, an open-source container system supported by the Linux foundation. We have tested Apptainer in both Linux and Windows environments (using Windows Linux Subsystem), and there are clear online instructions for Apptainer in the MacOS ecosystem.
-In addition, python notebooks work on Google Colab, and we have instructions for an Apptainer container that houses the full python stack required for running our visualisation routines.  
+Version 0.1 is the initial draft of the book. It is being built out over the course of the Autumn 2025 semester. Expect many mistakes and typos.   
 
 
 # A note on this documentation
 
 You only need to read this if you plan to contribute to this documentation. 
 
-## Building the documentation
+## Building this documentation
 
 We have an apptainer container that allows building of the documentation. 
-
 
 
 ### Apptainer on Windows
@@ -104,10 +91,12 @@ This will build the html version of the documentation.
 
 ## Contributing to this documentation
 
-Clone the repository.
-Make a fork.
-Commit your changes to the fork.
-Make a pull request. s
+You are unlikeley to contribute to this documentation unless your name is Simon Mudd or Mikael Attal. But if you wish to add something, you can:
+
+* Clone the repository.
+* Make a fork.
+* Commit your changes to the fork.
+* Make a pull request.
 
 
 

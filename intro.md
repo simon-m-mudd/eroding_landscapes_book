@@ -1,77 +1,17 @@
-# Welcome to the documentation website for *LSDTopoTools* 
+# Welcome to the Eroding Landscapes book! 
 ============================
 
-```
-{figure} ./resources/LSD-logo.png
----
-scale: 50%
-align: center
----
-The excellent LSDTopoTools logo
-```
 
+## What is in this book
 
-## What is in this documentation?
+This book follows lectures in the course Eroding Landscapes. In it you will find all the things we can teach you about analysing eroding landscapes in 10 weeks of lectures. If you are taking the course, these are the things we expect you to know. If you are not taking the course, be warned: this is not a comprehensive book on geomorphology. However, it does include python scripts that allow you to think about geomorphology, and do some experiments related to how we thing sediment is formed and moves around the landscape, thus leading to scenery. The aim is to have a "book" which is somewhat interactive. Actually the book is a website, but lets not get carried away using "words" to describe "things". 
 
-* How to install LSDTopoTools or use it in a web browser.
-* Explanation of what kind of data you need and where to get it. 
-  * This includes unstructions of using GDAL, the geospatial data abstraction library
-* Examples of different kinds of analyses and (in some cases) the theory behind them
-  * Embedded in these instructions are instructions of how to visualise the outputs of your analysis.
-* Some appendices about Linux shortcuts and geospatial data
+## How is the book interactive?
 
-**TL;DR**: 
-Welcome to the main documentation page for [*LSDTopoTools*](http://lsdtopotools.github.io/)!
+Some of the pages in this book are just written text, like this one.
 
-*LSDTopoTools* is a software package for analysing topography. Applications of these analyses span hydrology, geomorphology, soil science, ecology, and cognate fields. 
+But others are  [jupyter notebooks](https://jupyter.org/), with working python code. The authors of this book wrote the code so you don't have to (nor do you have to ask an AI to write the code, since as of September 2025 this has a dissapointingly low sucess rate). 
 
-You can run LSDTopoTools from a command line like a boss. But you can also run it in a [jupyter notebook](https://jupyter.org/) either on your local computer or in a cloud notebook server like [google colab](https://colab.research.google.com/) or [noteable](https://noteable.edina.ac.uk/).
-
-
-```{note} 
-* If you don't want to install anything, and just want to start analysing topography, go here: https://github.com/LSDtopotools/lsdtt_notebooks/blob/master/lsdtopotools/lsdtopotools_on_colab.ipynb
-* Click on "open in colab" button. 
-* Start using *lsdtopotools*
-```
-
-Otherwise read this documentation for explanations of what the tools do and how to install them on your computer. 
-
-## What is the LSDTopoTools "stack"?
-
-The LSDTopoTools "stack" refers to the software associated with LSDTopoTools. There are two components. One is the LSDTopoTools command line tools. These are programs that you run from a command line in a Linux environment. It is where the heavy computation occurs. The second is a collection of python routines that both visualise the outputs, and wrap analysis so you can do everything in a python environment without having to use the command line. 
-
-These are the tools you get:
-
- * You get the *lsdtopotools* command line tools. To get help without reading the documentation run the command line script with `-h`. This will produce a csv file that contains all of the parameters, their default values, their description, and advice on their use. The scripts are:
-  * `lsdtt-basic-metrics` for basic topographic analysis
-  * `lsdtt-channel-extraction` to extract channels
-  * `lsdtt-chi-mapping` to analyse channel profiles
-  * `lsdtt-cosmo-tool` to compute erosion rates based on 10Be and 26Al
-  * `lsdtt-hillslope-channel-coupling` to connect ridgetop metrics to channels
-  * `lsdtt-valley-metrics` to extract valleys, floodplains, and terraces.
-* The `lsdtopytools` python interface so you can run step by step analysis in a jupyter notebook. 
-* `lsdviztools` which can either be run in a jupyter notebook or with command line scripts. Again, to get help, call the script with `-h`. This will print the help to screen. The lsdviztools scripts are:
-  * `lsdtt-grabopentopographydata` for getting topographic data from opentopography.org
-  * `lsdtt_plotbasicrasters` for rudimentary raster plotting
-  * `lsdtt_plotchianalysis` for plotting chi-elevation profiles, steepness maps, etc.
-  * `lsdtt_plotconcavityanalysis` for plotting analysis of the concavity index, which is useful for tectonic geomorphology. 
-
-
-## Where is the source code?
-
-The source code of the release version of the software is:
-
-* [Source code for the command line tools](https://github.com/LSDtopotools/LSDTopoTools2)
-* [Source code for the visualisation tools](https://github.com/LSDtopotools/lsdviztools)
-
-We also have a development branch that is in a private repository. If you want to do some actual c++ development of the source code you are welcome to get in touch with the lead developer (SMM) to get access to this repository. 
-
-## Citation
-
-Once you have the command line tools you can run any of them with the flag `-c` and it will give you citation information. For example:
-
-```
-$ lsdtt-basic-metrics -c
-```
+If you are on one of the pages that has a notebook, it will have a link at the top that says "open in colab". This will open the notebook in [google colab](https://colab.research.google.com/), which is a functioning notebook server (that is some fancy computers owned by google that you can connect to through your web browser). In addition, you can use the notebooks in [noteable](https://noteable.edina.ac.uk/) if you have access to it. Noteable is an academic effort, so some manager at google cannot turn it off when they lose interest. But your university will have had to pay for it. 
 
 
