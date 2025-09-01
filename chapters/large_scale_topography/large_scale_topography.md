@@ -1,6 +1,4 @@
-# Overview of topographic data and how to get it
+# Large Scale Topography
 
-This section contains a few ipython notebooks with examples of how to get topographic data. 
-
-In our documentation on geospatial data, we have some examples of places to get such data: ou can read more in the [Data sources](../geospatial/data-sources.md#data-sources) section.
+Before we go into specific landscape forming processes, I think it would be useful to have a look at some basic features of topography. 
 
