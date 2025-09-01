@@ -1,0 +1,352 @@
+# GDAL
+
+
+## Quickstart
+
+
+### How do I get GDAL on my computer?
+
+[GDAL (the Geospatial Data Abstraction Library)](http://www.gdal.org/) is very easy to install if you have a Linux operating system. Many people don't have a Linux ope)rating system, however. We recommend using Docker to manage a Linux system that lives within your home operating system. The instructions are included [in our instructions on how to install LSDTopoTools](). We bundle GDAL with LSDTopoTools installations. 
+
+You use GDAL via a command line interface. If you don't know anything about that, please read our documentation on link:LSDTT_using_linux.html[an introduction to Linux].
+
+### How do I get GDAL on google colab?*
+
+Google colab has the gdal python tools pre-installed. But these are really annoying to work with. 
+
+The command line tools are much better. So in colab, run this cell:
+```
+!apt-get install gdal-bin
+```
+
+## Using the GDAL command line tools
+
+Now that you know something about data formats, projections and transformations (since you read very carefully the preceding sections),
+you are probably hoping that there is a simple tool with which you can manipulate your data. Good news: there is!
+If you are reading this book you have almost certainly heard of GIS software,
+which is inviting since many GIS software packages have a nice, friendly and shiny user interface that you can use to reassuringly click on buttons.
+However, we do not recommend that you use GIS software to transform or project your data.
+Instead we recommend you use [GDAL](http://www.gdal.org/).
+
+[GDAL (the Geospatial Data Abstraction Library)](http://www.gdal.org/)
+is a popular software package for manipulating geospatial data. GDAL
+allows for manipulation of geospatial data in the Linux operating
+system, and for most operations is much faster than GUI-based GIS
+systems (e.g., ArcMap).
+
+Here we give some notes on common operations in
+GDAL that one might use when working with LSDTopoTools. Much of these
+operations are carried out using GDAL's utility programs, which can be downloaded from http://www.gdal.org/gdal_utilities.html.
+The appendices have instructions on how to get the GDAL utilities working.
+You will also have to be able to open a terminal or powershell.
+Instructions on how to do this are in the appendices.
+
+
+### Finding out what sort of data you've got
+
+One of the most frequent operations in GDAL is just to see what sort of
+data you have. The tool for doing this is `gdalinfo` which is run with
+the command line:
+
+```
+$ gdalinfo filename.ext
+```
+
+where `filename.ext` is the name of your raster.
+
+This is used mostly to:
+
+1.  See what projection your raster is in.
+2.  Check the extent of the raster.
+
+This utility can read Arc formatted rasters but you need to navigate
+into the folder of the raster and use the `.adf` file as the filename.
+There are sometimes more than one `.adf` files so you'll just need to
+use `ls -l` to find the biggest one.
+
+
+
+### Translating your raster into something that can be used by LSDTopoTools
+
+Say you have a raster but it is in the wrong format (LSDTopoTools at
+the moment only takes `.bil`, `.flt` and `.asc` files) and in the wrong
+projection.
+
+NOTE: *LDSTopoTools performs many of its analyses on the
+basis of projected coordinates.*
+
+You will need to be able to both change the projection of your rasters
+and change the format of your raster. The two utilities for this are:
+
+* [gdalwarp](http://www.gdal.org/gdalwarp.html)
+* [gdaltranslate](http://www.gdal.org/gdal_translate.html)
+
+
+#### Changing raster projections with gdalwarp
+
+
+The preferred coordinate system is WGS84 UTM coordinates. For convert to
+this coordinate system you use `gdalwarp`. The coordinate system of the
+source raster can be detected by gdal, so you use the flag `-t_srs` to
+assign the target coordinate system. Details about the target coordinate
+system are in quotes, you want:
+
+```
+'+proj=utm +zone=XX +datum=WGS84'
+```
+
+where `XX` is the UTM zone.
+You can find a map of UTM zones here: http://www.dmap.co.uk/utmworld.htm. For
+example, if you want zone 44 (where the headwaters of the Ganges are),
+you would use:
+
+```
+'+proj=utm +zone=44 +datum=WGS84'
+```
+
+Put this together with a source and target filename:
+
+```
+$ gdalwarp -t_srs '+proj=utm +zone=XX +datum=WGS84' source.ext target.ext
+```
+
+so one example would be:
+
+```
+$ gdalwarp -t_srs '+proj=utm +zone=44 +datum=WGS84' diff0715_0612_clip.tif diff0715_0612_clip_UTM44.tif
+```
+
+note that if you are using UTM and you are in the southern hemisphere,
+you should use the `+south` flag:
+
+```
+$ gdalwarp -t_srs '+proj=utm +zone=19 +south +datum=WGS84' 20131228_tsx_20131228_tdx.height.gc.tif Chile_small.tif
+```
+
+
+#### ESPG code for UTM
+
+You can alternatively use the [EPSG](http://spatialreference.org/ref/epsg/) codes for UTM coordinates. 
+
+These are:
+
+* UTM North zones have EPSG:326XX where XX is the zone. 
+* UTM South zones have EPSG:327XX where XX is the zone. 
+
+So example call would be
+
+```
+$ gdalwarp -t_srs EPSG:32719 20131228_tsx_20131228_tdx.height.gc.tif Chile_small.tif
+```
+
+### Other handy GDAL flags
+
+There are several other flags that could be quite handy (for a complete
+list see [the GDAL website](http://www.gdal.org/gdalwarp.html)).
+
+* `-of` `format`: This sets the format to the selected format. This
+means you can skip the step of changing formats with `gdal_translate`.
+We will repeat this later but the formats for `LSDTopoTools` are:
+
+
+| Flag | Description |
+| :------: | :----------: |
+|`ASCGrid`|ASCII files. These files are huge so try not to use them.|
+|`EHdr`|ESRI float files. This used to be the only binary option but GDAL seems to struggle with it and it doesn't retain georeferencing.|
+|`ENVI`|ENVI rasters. **This is the preferred format**. GDAL deals with these files well and they retain georeferencing. We use the extension `bil` with these files.|
+
+
+So, for example, you could output the file as:
+
+```
+$ gdalwarp -t_srs '+proj=utm +zone=44 +datum=WGS84' -of ENVI diff0715_0612_clip.tif diff0715_0612_clip_UTM44.bil
+```
+
+Or for the southern hemisphere:
+
+```
+$ gdalwarp -t_srs '+proj=utm +zone=19 +south +datum=WGS84' -of ENVI 20131228_tsx_20131228_tdx.height.gc.tif Chile_small.bil
+```
+
+* `-tr` `xres yres`: This sets the x and y resolution of the output DEM.
+It uses nearest neighbour resampling by default. So say you wanted to resample to 4 metres:
+
+```
+  $ gdalwarp -t_srs '+proj=utm +zone=44 +datum=WGS84' -tr 4 4 diff0715_0612_clip.tif diff0715_0612_clip_UTM44_rs4.tif
+```
+
+```{IMPORTANT} LSDRasters assume square cells so you need both x any y
+distances to be the same.
+```
+
+* `-r` `resampling_method`: This allows you to select the resampling
+method. The options are:
+
+
+| Method | Description |
+| :----: | :----: |
+| `near` | Nearest neighbour resampling (default, fastest algorithm,worst interpolation quality).|
+|`bilinear`|Bilinear resampling.|
+|`cubic`|Cubic resampling.|
+|`cubicspline`|Cubic spline resampling.|
+|`lanczos`|Lanczos windowed sinc resampling.|
+|`average`|Average resampling, computes the average of all non-NODATA contributing pixels. (GDAL versions >= 1.10.0).|
+|`mode`|Mode resampling, selects the value which appears most often of all the sampled points. (GDAL versions >= 1.10.0).|
+
+
+So for example you could do a cubic resampling with:
+
+```
+$ gdalwarp -t_srs '+proj=utm +zone=44 +datum=WGS84' -tr 4 4 -r cubicdiff0715_0612_clip.tif diff0715_0612_clip_UTM44_rs4.tif
+```
+
+* `-te` `<x_min> <y_min> <x_max> <y_max>`: this clips the raster. You can see more about this below in under the header <<Clipping rasters with gdal>>.
+* **UTM South**: If you are looking at maps in the southern hemisphere,
+you need to use the `+south` flag:
+
+```
+$ gdalwarp -t_srs '+proj=utm +zone=44 +south +datum=WGS84' -of ENVI diff0715_0612_clip.tif diff0715_0612_clip_UTM44.bil
+```
+
+### Changing Nodata with gdalwarp
+
+Sometimes your source data has nodata values that are weird, like 3.08x10^36 or something. 
+You might want to change these values in your output DEM. You can do this with gdalwarp:
+
+```
+$ gdalwarp -of ENVI -dstnodata -9999 harring_dem1.tif Harring_DEM.bil
+```
+
+In the above case I've just changed a DEM from a tif to an ENVI bil but used -9999 as the nodata value. 
+
+[[changing-raster-format-with-gdal_translate]]
+### Changing raster format with gdal_translate
+
+Suppose you have a raster in UTM coordinates
+(zones can be found here: http://www.dmap.co.uk/utmworld.htm) but
+it is not in `.flt` format. You can change the format using
+`gdal_translate` (note the underscore).
+
+http://www.gdal.org/gdal_translate.html[gdal_translate] recognizes
+http://gdal.org/formats_list.html[many file formats], but for
+LSDTopoTools you want either:
+
+* The *ESRI .hdr labelled* format, which is denoted with ``EHdr``.
+* The *ENVI .hdr labelled* format, which is denoted with ``ENVI``.
+  ENVI files are preferred since they work better with GDAL and retain georeferencing.
+
+To set the file format you use the `-of` flag, an example would be:
+
+```
+$ gdal_translate -of ENVI diff0715_0612_clip_UTM44.tif diff0715_0612_clip_UTM44.bil
+```
+
+Where the first `filename.ext` is the source file and the second is the
+output file.
+
+### Nodata doesn't register
+
+```{IMPORTANT}
+In older versions of GDAL, the NoDATA value doesn't translate when you use *gdalwarp* and *gdal_traslate*. 
+If this happens to you, the simple solution is to go into the 'hdr' file and add the no data vale. 
+You will need to use *gdalinfo* to get the nodata value from the source raster, and then in the header of the destination raster, 
+add the line: `data ignore value = -9999` (or whatever the nodata value in the source code is).
+```
+
+If you want to change the actual nodata value on an output DEM, you will need to use gdalwarp with the `-dstnodata` flag. 
+
+
+### Potential filename errors
+
+It appears that GDAL considers filenames to be case-insensitive, which
+can cause data management problems in some cases. The following files
+are both considered the same:
+
+```
+Feather_DEM.bil feather_dem.bil
+```
+
+This can result in an ESRI `pass:[*].hdr` file overwriting an ENVI `pass:[*].hdr` file
+and causing the code to fail to load the data. To avoid this ensure that
+input and output filenames from GDAL processes are unique.
+
+
+### Clipping rasters with gdal
+
+You might also want to clip your raster to a smaller area. This can
+sometimes take ages on GUI-based GISs. An alternative is to use
+`gdalwarp` for clipping:
+
+```
+$ gdalwarp -te <x_min> <y_min> <x_max> <y_max> input.tif clipped_output.tif
+```
+
+or you can change the output format: 
+
+```
+$ gdalwarp -te <x_min> <y_min> <x_max> <y_max> -of ENVI input.tif clipped_output.bil
+```
+
+Since this is a `gdalwarp` operation, you can add all the bells and
+whistles to this, such as:
+
+* changing the coordinate system,
+* resampling the DEM,
+* changing the file format.
+
+The main thing to note about the `-te` operation is that the clip will
+be in the coordinates of the source raster (`input.tif`). You can look
+at the extent of the raster using `gdalinfo`.
+
+### Merging large numbers of rasters
+
+Often websites serving topographic data will supply it to you in tiles. Merging these rasters can be a bit of an annoyance if you use a GIS, but is a breeze with GDAL. The `gdal_merge.py` program allows you to feed in a file with the names of the rasters you want to merge, so you can use a http://www.linfo.org/pipes.html[Linux pipe] to merge all of the rasters of a certain format using just two commands:
+
+```
+$ ls *.asc > DEMs.txt
+$ gdal_merge.py -of ENVI -o merged_dem.bil --optfile DEMs.txt
+```
+
+The above command works for ascii files but `tif` or other file formats would work as well.
+
+The exception to this is ESRI files, which have a somewhat bizarre structure which requires a bit of extra work to get the file list. Here is an example python script to process tiles that have a common directory name:
+
+.Script for creating a list of ESRI rasters for use in gdal_merge.py
+```
+def GetESRIFileNamesNextMap():
+
+    file_list = []    
+    
+    for DirName in glob("*/"):
+        #print DirName
+        
+        directory_without_slash = DirName[:-1]
+        
+        this_filename = "./"+DirName+directory_without_slash+"dtme/hdr.adf\n"
+        
+        print this_filename
+        file_list.append(this_filename)
+        
+    # write the new version of the file
+    file_for_output = open("DEM_list.txt",'w')
+    file_for_output.writelines(file_list)
+    file_for_output.close()     
+```
+
+If you use this you will need to modify the directory structure to reflect your own files. 
+
+### Creating shapefiles or vector format files with GDAL
+
+Sometimes it is useful to "polygonize" a raster. 
+The most common case is when you want a shapefile from a basin raster.
+To do this, you can use the `gdal_polygonize.py` tool. 
+
+```
+$ gdal_polygonize.py My_AllBasins.bil -f "ESRI Shapefile" Outputfile.shp
+```
+
+NOTE: If you do not give the file format (with the flag `-f`), the script will guess the output format on the basis of the extension. This doesn't always work! We suggest using the `-f` flag. Common file formats (hopefully self-explanatory) are `"GeoJSON"`, `"KML"`, `"ESRI Shapefile"`. 
+
+```{WARNING} 
+If you do not correctly set the output format, it will default to *GML* format, which in my testing does not preserve the georeferencing. 
+```

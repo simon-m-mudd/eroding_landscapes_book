@@ -1,0 +1,40 @@
+format: jb-book
+root: intro.md
+parts:
+- caption: Installation
+  chapters:
+  - file: overview.md
+  - file: chapters/getting_started/using_lsdtt_on_web.md
+  - file: chapters/getting_started/installing_locally.md
+- caption: First examples using the python interface
+  chapters:
+  - file: chapters/getting_started/introduction_command_line.md
+  - file: chapters/getting_started/how_to_get_started.ipynb
+  - file: chapters/getting_started/what_is_lsdtopotools.ipynb
+  - file: chapters/getting_started/notes_on_file_types_in_lsdtt.ipynb
+- caption: Getting and preprocessing topographic data
+  chapters:
+  - file: chapters/getting_topo_data/topographic_data_overview.md
+  - file: chapters/getting_topo_data/downloading_topographic_data_and_looking_at_it.ipynb
+  - file: chapters/getting_topo_data/getting_USGS_data_into_lsdtopotools.ipynb
+- caption: Simple python examples - basins and channels
+  chapters:
+  - file: chapters/simple_channels_and_basins/getting_a_channel_profile.ipynb
+  - file: chapters/simple_channels_and_basins/basin_selection.ipynb
+  - file: chapters/simple_channels_and_basins/making_a_pretty_channel_network_image.ipynb
+- caption: Appendix - dealing with geospatial data
+  chapters:
+  - file: chapters/geospatial/geospatial_introduction.md
+  - file: chapters/geospatial/projections.md
+  - file: chapters/geospatial/topographic-data.md
+  - file: chapters/geospatial/data-sources.md
+  - file: chapters/geospatial/GDAL.md
+- caption: Appendix - Linux cheat sheet
+  chapters:
+  - file: chapters/linux_cheat_sheet/introduction.md 
+  - file: chapters/linux_cheat_sheet/basic-terminal-commands.md
+  - file: chapters/linux_cheat_sheet/cheat-sheet.md 
+- caption: End Matter
+  chapters:
+  - file: references.md
+  - file: notation.md
